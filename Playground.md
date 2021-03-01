@@ -12,3 +12,35 @@
 ## Playground とは
 
 TaaS で提供している、無料で体験できるTapyrusネットワーク＆エンドポイントです。
+
+
+## 
+
+```bash
+$ curl --data-binary '{"method":"getblockchaininfo"}' https://tapyrus:tapyrus@playground.taas.haw.biz:2820 | jq
+```
+
+```json
+{
+  "result": {
+    "chain": "843",
+    "mode": "prod",
+    "blocks": 168102,
+    "headers": 168102,
+    "bestblockhash": "0a610927ee61c9823866806f7c7faae67aff5d2ccfa9191ad4618203b46102a4",
+    "mediantime": 1614573906,
+    "verificationprogress": 1,
+    "initialblockdownload": false,
+    "size_on_disk": 52333633,
+    "pruned": false,
+    "aggregatePubkeys": [
+      {
+        "03b3ef922860c50a411f5f884e4ee7c67775bc8d6c7ae23dff55f84c42b05e6ac9": 0
+      }
+    ],
+    "warnings": ""
+  },
+  "error": null,
+  "id": null
+}
+```
