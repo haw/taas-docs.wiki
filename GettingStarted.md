@@ -71,3 +71,43 @@ JSONRPC server handles only POST requests
 ```
 
 ここまでできたら、準備完了です。
+
+
+## ブロックチェーン情報の取得
+
+まずは、以下のようなコマンドを実行してブロックチェーンの情報を取得してみます。
+
+```
+$ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus getblockchaininfo
+```
+
+すると、次のような結果が返ってきます。
+
+```json
+{
+  "chain": "843",
+  "mode": "prod",
+  "blocks": 168369,
+  "headers": 168369,
+  "bestblockhash": "024f1bc0ac3df58b5cf215862004c703eb9d454b601fe9f5ccb63809e4687ef5",
+  "mediantime": 1614591249,
+  "verificationprogress": 1,
+  "initialblockdownload": false,
+  "size_on_disk": 52416670,
+  "pruned": false,
+  "aggregatePubkeys": [
+    {
+      "03b3ef922860c50a411f5f884e4ee7c67775bc8d6c7ae23dff55f84c42b05e6ac9": 0
+    }
+  ],
+  "warnings": ""
+}
+```
+
+ブロックチェーンの情報を取得できていることが確認できました。同様のことを、`curl`コマンドで実行すると以下のようになります。`curl`はHTTPS通信に対応しているため、ポートフォワードを通す必要はなく直接Playgroundの公開エンドポイントへアクセスすることができます。末尾の`jq`コマンドへのパイプは、JSONデータの整形のためにつけているものでリクエストには関係ありません。
+
+
+```
+$ curl --user tapyrus:tapyrus --data-binary '{"method":"getblockchaininfo"}' https://playground.taas.haw.biz:2820 | jq
+(結果は省略)
+```
