@@ -14,7 +14,7 @@
 TaaS で提供している、無料で体験できるTapyrusネットワーク＆エンドポイントです。
 
 
-## 
+## JSON-RPC 接続例
 
 ```bash
 $ curl --data-binary '{"method":"getblockchaininfo"}' https://tapyrus:tapyrus@playground.taas.haw.biz:2820 | jq
