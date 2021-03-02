@@ -1,12 +1,10 @@
 # はじめに
 
-このドキュメントでは、
-
+このドキュメントでは、Taa
 
 ## 前提条件
 
 このドキュメントは、Ubuntu 20.04 を前提として書かれています。他のOSやバージョンでも基本的な部分は共有ですが、OSやバージョンに依存する部分は適宜読み替えてください。
-
 
 ## インストール
 
@@ -41,7 +39,7 @@ $ sudo apt install socat
 
 ## ポートフォワード
 
-`tapyrus-core.cli` はHTTPSでのJSON-RPCアクセスに対応していないため、`socat`を使用してHTTPSをHTTPに変換するポートフォワードを行います。
+`tapyrus-core.cli` はHTTPSでのJSON-RPCアクセスに対応していないため、`socat`を使用してHTTPSをHTTPに変換するポートフォワードを行います。HTTPS化されていないJSON-RPCへアクセスする場合はこの作業は必要ありません。またこのポートフォワードは必ずしも`socat`を使用する必要はなく、nginxなどで同様のフォワードを実現しても構いません。
 
 以下のコマンドで、`localhost:2377 (平文) <-> playground.taas.haw.biz:2820 (TLS)` というポートフォワードが作成されます。
 
@@ -112,4 +110,50 @@ $ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus getblockchaininfo
 ```
 $ curl --user tapyrus:tapyrus --data-binary '{"method":"getblockchaininfo"}' https://playground.taas.haw.biz:2820 | jq
 (結果は省略)
+```
+
+
+## 送金: ウォレットの作成
+
+まずは、RPCコマンド `listwallets` を使用して既存のウォレットのリストを取得してみます。すると、以下のような結果が得られます。
+
+Playgroundは公開されている体験環境なので、あなた以外の誰かが作成したウォレットも表示されています。
+
+```
+$ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus listwallets
+```
+```json
+[
+  "",
+  "test_nakajo",
+  "faucet",
+  "luigi"
+]
+```
+
+新しいウォレットを作成する場合は、既存のウォレットと名前が重複してはいけません。`jupiter` という名前のウォレットを作成してみます。
+
+```
+$ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus createwallet jupiter
+```
+```json
+{
+  "name": "jupiter",
+  "warning": ""
+}
+```
+
+再びウォレットの一覧を取得してみると、先程作成した`jupiter`というウォレットが作成できていることが確認できます。
+
+```
+$ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus listwallets
+```
+```json
+[
+  "",
+  "test_nakajo",
+  "faucet",
+  "luigi",
+  "jupiter"
+]
 ```
