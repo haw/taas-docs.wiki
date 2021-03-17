@@ -131,7 +131,7 @@ $ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus listwallets
 ]
 ```
 
-新しいウォレットを作成する場合は、既存のウォレットと名前が重複してはいけません。`jupiter` という名前のウォレットを作成してみます。
+新しいウォレットを作成する場合は、既存のウォレットと名前が重複してはいけません。重複しなければ名前はなんでもかまいませんが、ここでは `jupiter` という名前のウォレットを作成してみます。
 
 ```
 $ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus createwallet jupiter
@@ -158,4 +158,35 @@ $ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus listwallets
 ]
 ```
 
-## 送金: 
+ウォレットを作成できたら、送金するためのアドレスを作成します。`1CniSGHLt93XGRAydkdnW5nUTYJWV1rH5` というのがここで作成した`jupiter`ウォレットのアドレス(のひとつ)です。このアドレスはいくつでも作成できます。このアドレスは、本稿の後のステップで使用するので控えておきます。
+
+```
+$ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus -rpcwallet=jupiter getnewaddress
+1CniSGHLt93XGRAydkdnW5nUTYJWV1rH5
+```
+
+
+## 送金: faucet 
+
+TaaS では、
+
+まずは、`faucet` の残高を確認します。ここで表示される残高の単位は **TPC** です。潤沢な残高があることがわかります。
+
+```
+$ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus -rpcwallet=faucet getbalance
+3140500.25051350
+```
+
+以下のコマンドで、`faucet` ウォレットの残高から `1CniSGHLt93XGRAydkdnW5nUTYJWV1rH5` へ 1 **TPC** 送金してみます。トランザクションIDが結果として表示されていれば成功です。
+
+```
+$ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus -rpcwallet=faucet sendtoaddress 1CniSGHLt93XGRAydkdnW5nUTYJWV1rH5 1
+1f18c61c208ea43f34bc8963be5c19ff594b9f3b0fb30cac6ad0776d6b3bebc3
+```
+
+送金が成功したか確かめるために、`jupiter`ウォレットの残高を確認します。1 **TPC** 表示されていることがわかります。送金は成功です。
+
+```
+$ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus -rpcwallet=jupiter getbalance
+1.00000000
+```
