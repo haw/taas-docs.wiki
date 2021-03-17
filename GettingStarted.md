@@ -1,6 +1,5 @@
-# はじめに[WIP]
-
-このドキュメントでは、Taa
+# はじめに
+このドキュメントではTaaSをはじめて利用する方向けに、無償で開放している体験用のTapyrusネットワーク＆エンドポイントを使用して基本的な送金を行うための手順を解説しています。
 
 ## 前提条件
 
@@ -39,9 +38,9 @@ $ sudo apt install socat
 
 ## ポートフォワード
 
-`tapyrus-core.cli` はHTTPSでのJSON-RPCアクセスに対応していないため、`socat`を使用してHTTPSをHTTPに変換するポートフォワードを行います。HTTPS化されていないJSON-RPCへアクセスする場合はこの作業は必要ありません。またこのポートフォワードは必ずしも`socat`を使用する必要はなく、nginxなどで同様のフォワードを実現しても構いません。
+`tapyrus-core.cli` はHTTPSでのJSON-RPCアクセスに対応していないため、`socat`を使用してHTTPSをHTTPに変換するポートフォワードを行います。HTTPS化されていないJSON-RPCへアクセスする場合はこの作業は必要ありません。またこのポートフォワードは必ずしも`socat`を使用する必要はなく、nginxなどで任意の方法で同様のフォワードを実現しても構いません。
 
-以下のコマンドで、`localhost:2377 (平文) <-> playground.taas.haw.biz:2820 (TLS)` というポートフォワードが作成されます。
+ここではPlaygroundのJSON-RPCエンドポイントへ接続するため、以下のコマンドで、`localhost:2377 (平文) <-> playground.taas.haw.biz:2820 (TLS)` というポートフォワードを作成します。
 
 ```
 $ socat TCP-LISTEN:2377,reuseaddr,fork,bind=localhost OPENSSL:playground.taas.haw.biz:2820 &
