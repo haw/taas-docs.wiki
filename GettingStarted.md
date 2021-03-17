@@ -165,10 +165,7 @@ $ tapyrus-core.cli -rpcuser=tapyrus -rpcpassword=tapyrus -rpcwallet=jupiter getn
 1CniSGHLt93XGRAydkdnW5nUTYJWV1rH5
 ```
 
-
-## 送金: faucet 
-
-TaaS では、
+## 送金: faucet から自分のウォレットへの送金
 
 まずは、`faucet` の残高を確認します。ここで表示される残高の単位は **TPC** です。潤沢な残高があることがわかります。
 
