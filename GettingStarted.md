@@ -10,7 +10,7 @@
 Ubuntu では、snap というパッケージ管理の仕組みがあり、tapyrus-core を簡単にインストールすることができます。snap パッケージは他のGNU/Linuxディストリビューションでも使用することができます。
 
 ```
-$ sudo snap install tapyrus-core --channel=0.4/latest
+$ sudo snap install tapyrus-core --channel=0.4/stable
 ```
 
 インストールが完了すると、`tapyrus-core.cli` というコマンドが実行できるようになっています。
