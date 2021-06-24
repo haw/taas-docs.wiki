@@ -1,5 +1,8 @@
 # TaaS Playground
 
+## Playground Status Info
+https://status.playground.taas.haw.biz/
+
 ## 接続情報
 
 |項目名|設定値|
