@@ -3,6 +3,9 @@
 ## Playground Status Info
 https://status.playground.taas.haw.biz/
 
+## Playground Explorer
+http://140.238.54.215:4200/
+
 ## 接続情報
 
 |項目名|設定値|
