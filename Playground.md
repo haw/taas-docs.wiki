@@ -1,4 +1,4 @@
-# TaaS Playground
+# Tapyease Playground
 
 ## Playground Status Info
 https://status.playground.taas.haw.biz/
